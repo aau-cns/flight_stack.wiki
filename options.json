@@ -8,10 +8,11 @@
     "exclude": [],
     "order": [
       "Home.md",
-      "Configuration.md"
+      "Configuration.md",
+      "Configuration:Sensors.md"
     ]
   },
-  "separator": ":-",
+  "separator": ":",
   "linkTemplate": "./%s",
   "menuFile": "_Sidebar.md",
   "multilang": false,
