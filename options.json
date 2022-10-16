@@ -9,7 +9,12 @@
     "order": [
       "Home.md",
       "Configuration.md",
-      "Configuration:Sensors.md"
+      "Configuration:Sensors.md",
+      "Configuration:Estimation.md",
+      "Configuration:Navigation.md",
+      "Configuration:Safety.md",
+      "Configuration:DataStorage.md",
+      "Configuration:Operator.md"
     ]
   },
   "separator": ":",

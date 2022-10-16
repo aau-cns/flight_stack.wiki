@@ -4,3 +4,14 @@
 [![License](https://img.shields.io/badge/License-AAUCNS-336B81.svg)](https://github.com/aau-cns/flight_stack/blob/main/LICENSE) [![Paper](https://img.shields.io/badge/IEEEXplore-10.1109/LRA.2022.3196117-00629B.svg?logo=ieee)](https://doi.org/10.1109/LRA.2022.3196117)
 
 Welcome to the CNS Flight Stack Wiki. Please find the related sections below.
+
+This tutorial is WIP, thus, if you find issues, have questions, or just want to provide feedback, please feel free to reach out to us.
+
+---
+
+### Authors & Maintainers:
+- [Alessandro Fornasier](mailto:alessandro.fornasier@aau.at)
+- [Christian Brommer](mailto:christian.brommer@aau.at)
+- [Martin Scheiber](mailto:martin.scheiber@aau.at)
+
+---
