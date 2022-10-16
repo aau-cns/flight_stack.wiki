@@ -1,6 +1,6 @@
 # Estimator Configuration
 
-The estimation module is required to provide position, orientation, and velocity estimates to the controller.
+The estimation module is required to provide position, orientation, and velocity estimates to the controller.s
 
 ### Configuring PX4 Bridge
 The PX4 Bridge is our additional module to circumvent the internal EKF2 estimator from PX4. There exists a corresponding [pending PR](https://github.com/PX4/PX4-Autopilot/pull/20163) to integrate this into the PX4 default functionality. For now, if you want to disable the internal estimator perform the following steps:
@@ -42,7 +42,7 @@ The PX4 Bridge is our additional module to circumvent the internal EKF2 estimato
 
 4. Finally, select the bridge as "estimator" within the PX4 parameters (either in QGroundControl or through API): set the `SYS_MC_EST_GROUP` parameter to `25`.
 
-If all steps were followed correctly, all messages published to the `/mavros/vision_pose` topic are now forwarded directly to the controller.
+If all steps were followed correctly, all messages published to the `/mavros/external_state_estimate` or `/mavros/external_state_estimate_lite` topics are now forwarded directly to the controller.
 
 <!--
 ##### Known Issues
@@ -54,4 +54,14 @@ We are currently working on an update for the PX4 Autopilot, that provides attit
 
 ### Configuring MaRS
 
+For a detailed MaRS configuration tutorial please refer to the [MaRS ROS Tutorial](https://github.com/aau-cns/mars_ros#usage).
+
+Within the CNS flight stack, MaRS' configuration is stored in [`flight_stack/flight_stack_bringup/configs/mars/`](https://github.com/aau-cns/flight_stack/-/tree/main/src/flightstack/flightstack_bringup/configs/mars) and includes sensor and measurement settings.
+
+Further the configuration file is automatically loaded in [`flight_stack/flight_stack_bringup/launch/fs_estimation.launch`](https://github.com/aau-cns/flight_stack/-/tree/main/src/flightstack/flightstack_bringup/launch/fs_estimation.launch) through the argument `mars_config_in`. In this file, also ROS-topic related settings are to be adjusted, such that MaRS is publishing to the PX4 Bridge or EKF2 correctly.
+
 ### Configuring external estimator
+
+If you desire to use an external estimator, replace the contents of [`flight_stack/flight_stack_bringup/launch/fs_estimation.launch`](https://github.com/aau-cns/flight_stack/-/tree/main/src/flightstack/flightstack_bringup/launch/fs_estimation.launch) with loading your estimator.
+
+Please note, that you have to adjust your estimator publishing topics and message types for the PX4 Bridge or EKF2 accordingly.

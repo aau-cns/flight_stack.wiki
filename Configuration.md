@@ -8,4 +8,6 @@ The CNS Flight Stack configuration is grouped into six categories:
 5. [Data Storing](./Configuration%3ADataStorage)
 6. [Operator](./Configuration%3AOperator)
 
+![System Overview](resources/system-block-diagram-system-lowres.png)
+
 As the CNS Flight Stack is currently ROS-based, for each category, several parameters can be set and updated.
