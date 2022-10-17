@@ -8,13 +8,16 @@
     "exclude": [],
     "order": [
       "Home.md",
+      "Installation:Skiff.md",
+      "Installation.md",
       "Configuration.md",
       "Configuration:Sensors.md",
       "Configuration:Estimation.md",
       "Configuration:Navigation.md",
       "Configuration:Safety.md",
       "Configuration:DataStorage.md",
-      "Configuration:Operator.md"
+      "Configuration:Operator.md",
+      "Usage.md"
     ]
   },
   "separator": ":",

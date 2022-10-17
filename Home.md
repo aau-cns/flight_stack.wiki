@@ -7,6 +7,18 @@ Welcome to the CNS Flight Stack Wiki. Please find the related sections below.
 
 This tutorial is WIP, thus, if you find issues, have questions, or just want to provide feedback, please feel free to reach out to us.
 
+### Table of Contents
+* [Installation](./Installation)
+  * [Skiff](./Installation%3ASkiff)
+* [Configuration](./Configuration)
+  * [Sensors](./Configuration%3ASensors)
+  * [Estimation](./Configuration%3AEstimation)
+  * [Navigation](./Configuration%3ANavigation)
+  * [Safety](./Configuration%3ASafety)
+  * [DataStorage](./Configuration%3ADataStorage)
+  * [Operator](./Configuration%3AOperator)
+* [Usage](./Usage)
+
 ---
 
 ### Authors & Maintainers:
