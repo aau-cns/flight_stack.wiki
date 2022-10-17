@@ -1,3 +1,50 @@
 # Installation
 
 **WIP**
+
+### Installation using SkiffOS
+The CNS Flight Stack is based on [SkiffOS](https://github.com/skiffos/skiffos). We provide a fully compiled docker image to run on SkiffOS and a corresponding environment to complement the flight stack's features. A detailed tutorial on this environment and compiling it from source can be found [here](./Installation%3ASkiff).
+
+To use the flight stack with SkiffOS you have to compile the OS for your hardware.
+
+1. Clone and setup the SkiffOS workspace
+    ```bash
+    git clone https://github.com/aau-cns/flight_stack_skiffos
+    cd flight_stack_skiffos
+    ./setup.sh
+    ```
+    This setup script will checkout the submodules and open the path in `skiffos`
+2. Setup the platform environment
+    ```bash
+    export SKIFF_WORKSPACE=<WORKSPACE_NAME> # choose any here
+    export SKIFF_CONFIG=<PLATFORM>,env/flight_stack
+    ```
+    Please replace `<PLATFORM>` with your desired platform from [this list](https://github.com/skiffos/skiffos/tree/release-2021.08#supported-systems). E.g. for and OdroidXU4 the command will be `export SKIFF_CONFIG=odroid/xu,env/flight_stack`
+3. Compile SkiffOS (**note:** this might require up to 20GB of free space and can take up to 2h)
+    ```bash
+    make configure compile
+    ```
+4. Transfer the image to your device. This is device-dependent, please consult the [SkiffOS Readme](https://github.com/skiffos/skiffos/tree/release-2021.08#supported-systems).
+    E.g., in case of the OdroidXU4 you would copy the image to a SD card with
+    ```bash
+    sudo bash # all steps are run as sudo
+    export SKIFF_WORKSPACE=<WORKSPACE_NAME> # replace the workspace with the one you defined
+    blkid #check the device for the SD Card e.g. /dev/mmc0xyz
+    export ODROID_SD=/dev/mmc0xyz #!!Replace with the correct device
+    make cmd/odroid/common/format
+    make cmd/odroid/common/install
+    ```
+5. Bootup the platform with SkiffOS installed. This step will run the final setup (can take up to 1h) and **requires an internet connection** on the device.
+6. You can now login to your platform with `ssh core@<DEVICE_IP>`.
+
+### Installation without SkiffOS
+
+In case you want to test the CNS Flight Stack without the complementary Skiff environment, checkout and compile the ROS1 workspace
+
+```bash
+git clone https://github.com/aau-cns/flight_stack flight_stack_cws
+cd flight_stack_cws
+git submodule update --init --recursive
+catkin init --cmake-args -DCMAKE_BUILD_TYPE=Release
+catkin build
+```
