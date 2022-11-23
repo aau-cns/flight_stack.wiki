@@ -17,9 +17,9 @@ To use the flight stack with SkiffOS you have to compile the OS for your hardwar
 2. Setup the platform environment
     ```bash
     export SKIFF_WORKSPACE=<WORKSPACE_NAME> # choose any here
-    export SKIFF_CONFIG=<PLATFORM>,env/flight_stack
+    export SKIFF_CONFIG=<PLATFORM>,flightstack/full
     ```
-    Please replace `<PLATFORM>` with your desired platform from [this list](https://github.com/skiffos/skiffos/tree/release-2021.08#supported-systems). E.g. for and OdroidXU4 the command will be `export SKIFF_CONFIG=odroid/xu,env/flight_stack`
+    Please replace `<PLATFORM>` with your desired platform from [this list](https://github.com/skiffos/skiffos/tree/release-2021.08#supported-systems). E.g. for and OdroidXU4 the command will be `export SKIFF_CONFIG=odroid/xu,flightstack/full`
 3. Compile SkiffOS (**note:** this might require up to 20GB of free space and can take up to 2h)
     ```bash
     make configure compile
@@ -44,7 +44,33 @@ In case you want to test the CNS Flight Stack without the complementary Skiff en
 ```bash
 git clone https://github.com/aau-cns/flight_stack flight_stack_cws
 cd flight_stack_cws
+
+# update submodules and init workspace
 git submodule update --init --recursive
-catkin init --cmake-args -DCMAKE_BUILD_TYPE=Release
+catkin init
+catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
+
+# install dependencies
+sudo docker/install_ros1_dependencies.sh
+
+# build the workspace
 catkin build
+```
+
+The full list of dependencies for the workspace can also be found in the [above mentioned install script](https://github.com/aau-cns/flight_stack/tree/main/docker/install_ros1_dependencies.sh).
+
+#### Pre-compiled Docker Image
+Further we provide a pre-compiled docker image with all dependencies for the ROS1 workspace installed.
+
+```bash
+# pull docker image
+export FS_IMAGE_TAG="gitlab.aau.at:5050/aau-cns-docker/docker_registry/cns_flight_stack_cws_env:latest"
+docker pull ${FS_IMAGE_TAG}
+
+# execute image with source linked
+cd flight_stack_cws
+docker run -it --rm --network=host -v "$(pwd)/src":/source:ro ${FS_IMAGE_TAG}
+
+# you will be in an uncompiled catkin workspace, before usage compile with
+(docker-image)$ catkin build
 ```
