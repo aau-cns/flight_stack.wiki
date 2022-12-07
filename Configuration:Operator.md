@@ -15,9 +15,10 @@ missions:
   mission_1:
     description: "Test" # provide any description here
     filepaths: # provide the system file path
-      - "/home/core/catkin_ws/src/flightstack/flightstack_bringup/trajectories/dh/test1.csv"
-      - "/home/core/catkin_ws/src/flightstack/flightstack_bringup/trajectories/dh/test2.csv"
+      - "dh/test1.csv"
+      - "dh/test2.csv"
       # - ... many more
+      # if you want to fly the same trajectory multiple times, put the same filename here multiple times
     entities_actions:
       - ["gnss_sensor", "land"] # watchdog entities
       # - [..., ...] all other sensors to be used in this mission
@@ -26,10 +27,13 @@ missions:
 The mission configuration is loaded inside the [operator launchfile](https://github.com/aau-cns/flight_stack/tree/main/src/flightstack/flightstack_bringup/launch/fs_operator.launch#L19) or through the terminal with
 
 ```bash
-roslaunch flightstack_bringup fs_operator.launch config_filepath:=<PATH_TO_CONFIG_FILE>
+roslaunch flightstack_bringup fs_operator.launch config_filepath:=<PATH_TO_CONFIG_FILE> trajectory_dir:=<PATH_TO_TRAJECTORIES_FOLDER>
 ```
 
+Please note that in the newest version the `filepaths` are provided with respect to the `trajectory_dir` provided in the launchfile. If you want to provide global paths launch the autonomy with `trajectory_dir:=""`. In older versions, the `filepaths` hat to be the global paths to the files. Also, if you are flying the same (or multiple) trajectory multiple times, provide them x times in the list under `filepaths`. The parameter `sequence_multiple_in_flight` determines then, if the UAV lands between each trajectory iteration: if `true` it will **not** land in between. 
+<!--
 Please note that in general, the autonomy's mission are configured to be used within the [CNS Flight Stack SkiffOS environment](https://github.com/aau-cns/flight_stack_env). Thus the absolute value for `filepaths` is known and constant across devices. If you use this module in a different setup, be aware to adjust the absolute path given the device you are on or setup multiple device-specific configuration files.
+-->
 
 ### Behavior and Module Configuration
 The autonomy engine interacts with all other modules and oversees their status and results. However, in certain configurations or missions some functionality might be disabled. This can be done within the [autonomy engine's launchfile](https://github.com/aau-cns/flight_stack/tree/main/src/flightstack/flightstack_bringup/launch/fs_operator.launch#L45) and the following boolean flags exist:

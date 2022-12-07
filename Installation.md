@@ -48,6 +48,7 @@ cd flight_stack_cws
 # update submodules and init workspace
 git submodule update --init --recursive
 catkin init
+catkin config --extend /opt/ros/noetic 
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
 
 # install dependencies
