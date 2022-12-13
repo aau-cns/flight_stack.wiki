@@ -45,14 +45,18 @@ In case you want to test the CNS Flight Stack without the complementary Skiff en
 git clone https://github.com/aau-cns/flight_stack flight_stack_cws
 cd flight_stack_cws
 
+# set ROS_VERSION
+export ROS_VERSION=noetic # other supported version is 'melodic'
+
 # update submodules and init workspace
 git submodule update --init --recursive
 catkin init
-catkin config --extend /opt/ros/noetic 
+catkin config --extend /opt/ros/${ROS_VERSION}
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
 
 # install dependencies
-sudo docker/install_ros1_dependencies.sh
+sudo docker/install_ros1_dependencies.sh -v ${ROS_VERSION}
+sudo scripts/install_scripts.sh
 
 # build the workspace
 catkin build
