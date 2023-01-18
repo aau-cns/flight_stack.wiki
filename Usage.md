@@ -1,7 +1,5 @@
 # Usage Tutorial
 
-**WIP**
-
 ### General Usage
 The CNS Flight Stack is setup through ROS1 and provides a single launchfile per configuration group. Further information on the configuration is found in [Configuration guide](./Configuration).
 
@@ -89,10 +87,11 @@ Similarly in case of a **multi-platform** setup, you have to connect additionall
 ### Personal Configuration Workspace
 
 If you have configured your personal, project-specific configuration workspace according to the [Configuration guide](./Configuration#Create-Configuration-Workspace), then you can use the provided scripts to launch directly from your configured workspace.
-To do this, each of the above mentioned scripts provides the following input arguments:
+To do this, each of the above-mentioned scripts provides the following input arguments:
 
 - `-d`: selects the prefix for the launch package, by default `flightstack` for `flightstack_bringup`
 - `-s`: selects the prefix for the scripts package, by default uses the option of `-d` (i.e., `flightstack` for `flightstack_scripts`)
 - `-f`: selects the prefix for the launch files, by default `fs` for `flightstack_bringup/launch/fs_<...>.launch`
+- `-a`: selects all of the above with the same prefix
 
 With these settings, you can easily use separate bringup packages while keeping the scripts package from the original `flightstack` repository, or vice-versa.
