@@ -25,8 +25,8 @@ If you find issues, have questions, or just want to provide feedback, please fee
 ---
 
 ### Authors & Maintainers:
-- [Alessandro Fornasier](mailto:alessandro.fornasier@aau.at)
-- [Christian Brommer](mailto:christian.brommer@aau.at)
-- [Martin Scheiber](mailto:martin.scheiber@aau.at)
+- [Alessandro Fornasier](mailto:alessandro.fornasier@aau.at?subject=[CNS%20Flight%20Stack])
+- [Christian Brommer](mailto:christian.brommer@aau.at?subject=[CNS%20Flight%20Stack])
+- [Martin Scheiber](mailto:martin.scheiber@aau.at?subject=[CNS%20Flight%20Stack])
 
 ---

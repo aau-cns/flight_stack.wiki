@@ -57,7 +57,7 @@ If you do not want to launch from a remote host, you can also call the individua
 
 ```bash
 (host)$ ssh core@<IP> # replace with your login info
-(uav)$ fs_dev1
+(uav)$ fs_dev1 # use '-a <CONFIG_NAME>' if you setup your own config
 ```
 
 We also provide setups, for splitting the tmux session of the operator with the rest. To do so, perform the following
