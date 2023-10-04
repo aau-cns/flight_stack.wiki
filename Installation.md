@@ -55,14 +55,14 @@ catkin config --extend /opt/ros/${ROS_VERSION}
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
 
 # install dependencies
-sudo docker/install_ros1_dependencies.sh -v ${ROS_VERSION}
+sudo docker/install_ros1_noetic_dependencies.sh -v ${ROS_VERSION}
 sudo scripts/install_scripts.sh
 
 # build the workspace
 catkin build
 ```
 
-The full list of dependencies for the workspace can also be found in the [above mentioned install script](https://github.com/aau-cns/flight_stack/tree/main/docker/install_ros1_dependencies.sh).
+The full list of dependencies for the workspace can also be found in the [above mentioned install script](https://github.com/aau-cns/flight_stack/tree/main/docker/install_ros1_noetic_dependencies.sh).
 
 #### Pre-compiled Docker Image
 Further, we provide a pre-compiled docker image with all dependencies for the ROS1 workspace installed.
